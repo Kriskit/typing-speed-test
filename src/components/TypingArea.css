@@ -1,0 +1,79 @@
+.typing-area {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 2rem;
+  max-height: 220px;
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid #2a2a4a;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a5a #1a1a2e;
+}
+
+.text-display {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 1.35rem;
+  line-height: 2;
+  letter-spacing: 0.02em;
+  word-wrap: break-word;
+}
+
+.char {
+  transition: color 0.05s ease;
+  position: relative;
+}
+
+.char.pending {
+  color: #555580;
+}
+
+.char.correct {
+  color: #e0e0f0;
+}
+
+.char.incorrect {
+  color: #ff4757;
+  background: rgba(255, 71, 87, 0.15);
+  border-radius: 2px;
+}
+
+.char.current {
+  position: relative;
+}
+
+.char.current::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0.15em;
+  width: 2px;
+  height: 1.2em;
+  background: #e2b714;
+  animation: blink 1s step-end infinite;
+  border-radius: 1px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hint {
+  text-align: center;
+  color: #555580;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .typing-area {
+    padding: 1rem;
+    max-height: 180px;
+  }
+
+  .text-display {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+}
